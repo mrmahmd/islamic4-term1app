@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#082f49">
+  <meta name="description" content="تطبيق تفاعلي لمنهج التربية الدينية الإسلامية للصف الرابع الابتدائي">
+  <title>التربية الدينية الإسلامية - الصف الرابع</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/images/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <noscript>يلزم تفعيل JavaScript لتشغيل التطبيق.</noscript>
+
+  <section id="splash" class="splash" aria-label="شاشة البداية">
+    <div class="splash-shade"></div>
+    <div class="splash-content">
+      <div class="brand-pill">رحلتي في التربية الإسلامية</div>
+      <div class="liquid-card" id="loginCard">
+        <p class="eyebrow">الصف الرابع الابتدائي - الفصل الدراسي الأول</p>
+        <h1>التربية الدينية الإسلامية</h1>
+        <p class="teacher-line">إعداد المعلم: الأستاذ محمد حمد</p>
+        <form id="studentForm" autocomplete="off">
+          <label for="studentName">اسم الطالب أو الطالبة</label>
+          <input id="studentName" name="studentName" maxlength="40" required placeholder="اكتب اسمك هنا">
+          <label for="className">الفصل</label>
+          <select id="className" name="className" required>
+            <option value="">اختر الفصل</option>
+            <option>الرابع 1</option><option>الرابع 2</option><option>الرابع 3</option>
+            <option>الرابع 4</option><option>الرابع 5</option><option>الرابع 6</option>
+          </select>
+          <button class="primary-btn start-btn" type="submit">ابدأ رحلتي</button>
+          <button class="ghost-btn hidden" id="resumeFromSplash" type="button">أكمل من حيث توقفت</button>
+        </form>
+        <p class="save-note">يحفظ التطبيق تقدمك تلقائيًا على هذا الجهاز</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="app" class="app-shell hidden">
+    <header class="topbar">
+      <button class="icon-btn" id="homeBtn" type="button" aria-label="الرئيسية" title="الرئيسية">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2v8.3a.5.5 0 0 1-.5.5H15v-6H9v6H3.5a.5.5 0 0 1-.5-.5z"/></svg>
+      </button>
+      <div class="top-brand">
+        <span>التربية الإسلامية</span>
+        <small id="studentMini"></small>
+      </div>
+      <div class="top-actions">
+        <button class="text-btn" id="continueLessonBtn" type="button">آخر درس</button>
+        <button class="text-btn" id="continueQuizBtn" type="button">آخر سؤال</button>
+        <button class="text-btn" id="teacherBtn" type="button">تعرف على معلمك</button>
+        <button class="icon-btn" id="soundBtn" type="button" aria-label="تشغيل أو إيقاف الصوت" title="الصوت">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.1-3.8v7.6a4.5 4.5 0 0 0 2.1-3.8zm0-8v2.1a7 7 0 0 1 0 11.8V20a9 9 0 0 0 0-16z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="view" class="view" tabindex="-1"></main>
+
+    <footer class="app-footer">
+      <a href="https://www.facebook.com/mr.mahmmd" target="_blank" rel="noopener">مطور التطبيق: مستر محمد فريد</a>
+    </footer>
+  </div>
+
+  <dialog id="teacherDialog" class="modal teacher-modal">
+    <button class="modal-close" data-close="teacherDialog" type="button" aria-label="إغلاق">×</button>
+    <div class="teacher-mark">م ح</div>
+    <p class="eyebrow">تعرف على معلمك</p>
+    <h2>الأستاذ محمد حمد</h2>
+    <ul class="profile-list">
+      <li>خبرة 30 عامًا في تدريس اللغة العربية.</li>
+      <li>حاصل على ليسانس دار العلوم - جامعة القاهرة عام 1992.</li>
+      <li>حاصل على الدبلوم التربوي.</li>
+      <li>يعمل حاليًا مدرسًا للغة العربية بمدارس الأندلس الأهلية - المسار المصري.</li>
+    </ul>
+  </dialog>
+
+  <dialog id="feedbackDialog" class="modal feedback-modal">
+    <div id="feedbackIcon" class="feedback-icon"></div>
+    <h2 id="feedbackTitle"></h2>
+    <p id="feedbackText"></p>
+    <div class="countdown"><span id="countdownBar"></span></div>
+    <button id="nextNowBtn" class="primary-btn" type="button">انتقل الآن</button>
+  </dialog>
+
+  <dialog id="certificateDialog" class="modal certificate-modal">
+    <button class="modal-close" data-close="certificateDialog" type="button" aria-label="إغلاق">×</button>
+    <div id="certificate" class="certificate">
+      <p class="cert-basmala">بسم الله الرحمن الرحيم</p>
+      <h2>شهادة إنجاز</h2>
+      <p>تُمنح هذه الشهادة إلى</p>
+      <h3 id="certName"></h3>
+      <p>لإتمامه منهج التربية الدينية الإسلامية للصف الرابع الابتدائي بنجاح</p>
+      <div class="cert-signatures"><span>المعلم<br><b>الأستاذ محمد حمد</b></span><span>إعداد وتصميم<br><b>Mr.Mohamed Farid</b></span></div>
+    </div>
+    <button class="primary-btn" onclick="window.print()" type="button">طباعة الشهادة</button>
+  </dialog>
+
+  <audio id="quranAudio" preload="none"></audio>
+  <script src="js/quran.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
