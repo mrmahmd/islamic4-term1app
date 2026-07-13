@@ -1,17 +1,16 @@
 {
   "name": "التربية الدينية الإسلامية - الصف الرابع",
   "short_name": "رحلتي الإسلامية",
-  "description": "تطبيق تفاعلي لمنهج التربية الدينية الإسلامية للصف الرابع الابتدائي بإشراف الأستاذ محمد حمد",
+  "description": "تطبيق تفاعلي لمنهج التربية الدينية الإسلامية للصف الرابع الابتدائي",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
   "background_color": "#f5f8f7",
   "theme_color": "#082f49",
   "icons": [
-    { "src": "assets/images/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "assets/images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }
